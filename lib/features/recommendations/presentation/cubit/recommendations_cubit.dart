@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:life_coach/core/services/analytics/analytics_event.dart';
+import 'package:life_coach/core/services/analytics/analytics_service.dart';
 import 'package:life_coach/features/notifications/domain/services/recommendation_notifier.dart';
 import 'package:life_coach/features/onboarding/domain/repositories/user_preferences_repository.dart';
 import 'package:life_coach/features/recommendations/domain/entities/recommendation.dart';
@@ -18,11 +20,13 @@ class RecommendationsCubit extends Cubit<RecommendationsState> {
     this._notifier,
     this._prefs,
     this._recordFeedback,
+    this._analytics,
   ) : super(const RecommendationsState());
   final GenerateRecommendationsUseCase _generateRecommendations;
   final RecommendationNotifier _notifier;
   final UserPreferencesRepository _prefs;
   final RecordFeedbackUseCase _recordFeedback;
+  final AnalyticsService _analytics;
 
   Future<void> load() async {
     emit(state.copyWith(status: RecommendationsStatus.loading));
@@ -46,6 +50,11 @@ class RecommendationsCubit extends Cubit<RecommendationsState> {
             recommendations: recs,
           ),
         );
+        for (final rec in recs) {
+          unawaited(
+            _analytics.log(RecommendationShownEvent(type: rec.type.name)),
+          );
+        }
         unawaited(_notifier.notify(recs));
       },
     );
@@ -54,7 +63,15 @@ class RecommendationsCubit extends Cubit<RecommendationsState> {
   void recordFeedback(Recommendation rec, RecommendationFeedback feedback) {
     unawaited(
       _recordFeedback(type: rec.type, feedback: feedback),
-    ); // kaydet (fire-forget)
+    );
+    unawaited(
+      _analytics.log(
+        RecommendationFeedbackEvent(
+          type: rec.type.name,
+          feedback: feedback.name,
+        ),
+      ),
+    );
     emit(
       state.copyWith(
         recommendations: state.recommendations.where((r) => r != rec).toList(),

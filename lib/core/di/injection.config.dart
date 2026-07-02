@@ -13,6 +13,10 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:health/health.dart' as _i237;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:life_coach/core/di/register_module.dart' as _i27;
+import 'package:life_coach/core/services/analytics/analytics_service.dart'
+    as _i711;
+import 'package:life_coach/core/services/analytics/logging_analytics_service.dart'
+    as _i163;
 import 'package:life_coach/core/services/notifications/notification_service.dart'
     as _i998;
 import 'package:life_coach/core/services/notifications/notification_service_impl.dart'
@@ -95,6 +99,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i200.HydrationRule>(() => _i200.HydrationRule());
     gh.lazySingleton<_i606.InactivityRule>(() => _i606.InactivityRule());
     gh.lazySingleton<_i350.SleepPrepRule>(() => _i350.SleepPrepRule());
+    gh.lazySingleton<_i711.AnalyticsService>(
+      () => _i163.LoggingAnalyticsService(),
+    );
     gh.lazySingleton<_i319.HealthDeviceDataSource>(
       () => _i319.HealthDeviceDataSourceImpl(gh<_i237.Health>()),
     );
@@ -172,6 +179,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i172.RecommendationNotifier>(),
         gh<_i780.UserPreferencesRepository>(),
         gh<_i684.RecordFeedbackUseCase>(),
+        gh<_i711.AnalyticsService>(),
       ),
     );
     return this;

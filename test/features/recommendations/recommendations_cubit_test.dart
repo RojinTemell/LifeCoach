@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:life_coach/core/error/failures.dart';
+import 'package:life_coach/core/services/analytics/analytics_event.dart';
+import 'package:life_coach/core/services/analytics/analytics_service.dart';
 import 'package:life_coach/features/health_data/domain/repositories/health_repository.dart';
 import 'package:life_coach/features/notifications/domain/services/recommendation_notifier.dart';
 import 'package:life_coach/features/onboarding/domain/entities/user_profile.dart';
@@ -75,6 +77,11 @@ GenerateRecommendationsUseCase _useCase({
   _StubEngine(recs),
 );
 
+class _FakeAnalytics implements AnalyticsService {
+  @override
+  Future<void> log(AnalyticsEvent event) async {}
+}
+
 void main() {
   final feedbackRepo = _FakeFeedbackRepo();
   final cubit = RecommendationsCubit(
@@ -90,6 +97,7 @@ void main() {
     _FakeNotifier(),
     _FakePrefs(),
     RecordFeedbackUseCase(feedbackRepo),
+    _FakeAnalytics(),
   );
   test('load: başarılıysa success + öneriler', () async {
     await cubit.load();
@@ -103,13 +111,6 @@ void main() {
     expect(cubit.state.recommendations.contains(rec), isFalse);
   });
   test('load: health başarısızsa failure', () async {
-    final cubit = RecommendationsCubit(
-      _useCase(fail: true),
-      _FakeNotifier(),
-      _FakePrefs(),
-      RecordFeedbackUseCase(feedbackRepo),
-    );
-
     await cubit.load();
 
     expect(cubit.state.status, RecommendationsStatus.failure);
