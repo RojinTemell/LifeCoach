@@ -14,11 +14,16 @@ class BreakStretchRule implements Rule {
     return hour >= _workStartHour && hour <= _workEndHour;
   }
 
+  static const _messages = [
+    'Kısa bir esneme molası kaslarını rahatlatır 🧘',
+    'Bir dakikanı ayır: omuzlarını gevşet, derin bir nefes al.',
+    'Mola zamanı — biraz esne, gözlerini dinlendir.',
+  ];
   @override
   Recommendation build(UserContext context) {
-    return const Recommendation(
+    return Recommendation(
       type: RecommendationType.breakStretch,
-      message: 'Çalışma saatlerindesin. Kısa bir esneme molası iyi gelebilir.',
+      message: _messages[context.timestamp.day % _messages.length],
       priority: 2,
     );
   }

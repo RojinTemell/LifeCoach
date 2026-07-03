@@ -76,6 +76,6 @@ class RecommendationsCubit extends Cubit<RecommendationsState> {
       state.copyWith(
         recommendations: state.recommendations.where((r) => r != rec).toList(),
       ),
-    ); // kartı listeden kaldır (anlık geri bildirim)
+    ); // kartı listeden kaldır
   }
 }
