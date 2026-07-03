@@ -82,35 +82,41 @@ class _FakeAnalytics implements AnalyticsService {
   Future<void> log(AnalyticsEvent event) async {}
 }
 
-void main() {
-  final feedbackRepo = _FakeFeedbackRepo();
-  final cubit = RecommendationsCubit(
-    _useCase(
-      recs: const [
-        Recommendation(
-          type: RecommendationType.movement,
-          message: 'yürü',
-          priority: 3,
-        ),
-      ],
-    ),
+RecommendationsCubit _buildCubit({
+  bool fail = false,
+  List<Recommendation> recs = const [],
+}) {
+  return RecommendationsCubit(
+    _useCase(fail: fail, recs: recs),
     _FakeNotifier(),
     _FakePrefs(),
-    RecordFeedbackUseCase(feedbackRepo),
+    RecordFeedbackUseCase(_FakeFeedbackRepo()),
     _FakeAnalytics(),
   );
+}
+
+void main() {
+  const movementRec = Recommendation(
+    type: RecommendationType.movement,
+    message: 'yürü',
+    priority: 3,
+  );
+
   test('load: başarılıysa success + öneriler', () async {
+    final cubit = _buildCubit(recs: const [movementRec]);
     await cubit.load();
     expect(cubit.state.status, RecommendationsStatus.success);
     expect(cubit.state.recommendations.length, 1);
   });
   test('recordFeedback kartı listeden kaldırır', () async {
+    final cubit = _buildCubit(recs: const [movementRec]);
     await cubit.load();
     final rec = cubit.state.recommendations.first;
     cubit.recordFeedback(rec, RecommendationFeedback.done);
     expect(cubit.state.recommendations.contains(rec), isFalse);
   });
   test('load: health başarısızsa failure', () async {
+    final cubit = _buildCubit(fail: true);
     await cubit.load();
 
     expect(cubit.state.status, RecommendationsStatus.failure);

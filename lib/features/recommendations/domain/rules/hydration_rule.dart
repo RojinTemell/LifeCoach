@@ -15,13 +15,16 @@ class HydrationRule implements Rule {
     return hour >= _wakingStartHour && hour <= _wakingEndHour;
   }
 
+  static const _messages = [
+    'Su molası! Bir bardak su iç, kendine iyi bak 💧',
+    'Susamış olabilirsin — bir bardak su enerjini korur.',
+    'Küçük hatırlatma: su içmeyi unutma 💧',
+  ];
   @override
   Recommendation build(UserContext context) {
-    return const Recommendation(
+    return Recommendation(
       type: RecommendationType.hydration,
-      message:
-          'Bir bardak su içmeye ne dersin? '
-          'Gün içinde düzenli su içmek enerjini korur.',
+      message: _messages[context.timestamp.day % _messages.length],
       priority: 1,
     );
   }

@@ -9,13 +9,18 @@ class InactivityRule implements Rule {
   static const _activeStartHour = 8;
   static const _activeEndHour = 22;
   static const _lowStepThreshold = 2000;
+
+  static const _messages = [
+    'Bir süredir hareketsizsin. Kısa bir yürüyüş enerjini toplar 🚶',
+    'Biraz kıpırdamaya ne dersin? 10 dakikalık yürüyüş bile fark yaratır.',
+    'Masadan kalkma vakti — kısa bir tur at, kafan açılsın.',
+  ];
+
   @override
   Recommendation build(UserContext context) {
-    return const Recommendation(
+    return Recommendation(
       type: RecommendationType.movement,
-      message:
-          'Bugün biraz hareketsiz kaldın. '
-          '10 dakikalık kısa bir yürüyüşe ne dersin?',
+      message: _messages[context.timestamp.day % _messages.length],
       priority: 3,
     );
   }
