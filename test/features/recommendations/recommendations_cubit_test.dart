@@ -4,7 +4,6 @@ import 'package:life_coach/core/error/failures.dart';
 import 'package:life_coach/core/services/analytics/analytics_event.dart';
 import 'package:life_coach/core/services/analytics/analytics_service.dart';
 import 'package:life_coach/features/health_data/domain/repositories/health_repository.dart';
-import 'package:life_coach/features/notifications/domain/services/recommendation_notifier.dart';
 import 'package:life_coach/features/onboarding/domain/entities/user_profile.dart';
 import 'package:life_coach/features/onboarding/domain/repositories/user_preferences_repository.dart';
 import 'package:life_coach/features/recommendations/domain/engine/recommendation_engine.dart';
@@ -20,11 +19,6 @@ import 'package:life_coach/features/recommendations/domain/usecases/generate_rec
 import 'package:life_coach/features/recommendations/domain/usecases/record_feedback_usecase.dart';
 import 'package:life_coach/features/recommendations/presentation/cubit/recommendations_cubit.dart';
 import 'package:life_coach/features/recommendations/presentation/cubit/recommendations_state.dart';
-
-class _FakeNotifier implements RecommendationNotifier {
-  @override
-  Future<void> notify(List<Recommendation> recommendations) async {}
-}
 
 class _FakeFeedbackRepo implements FeedbackRepository {
   int recordCount = 0;
@@ -88,7 +82,6 @@ RecommendationsCubit _buildCubit({
 }) {
   return RecommendationsCubit(
     _useCase(fail: fail, recs: recs),
-    _FakeNotifier(),
     _FakePrefs(),
     RecordFeedbackUseCase(_FakeFeedbackRepo()),
     _FakeAnalytics(),

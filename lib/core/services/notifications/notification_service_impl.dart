@@ -13,7 +13,7 @@ class NotificationServiceImpl implements NotificationService {
   static const NotificationDetails _details = NotificationDetails(
     android: AndroidNotificationDetails(
       'coach_channel',
-      'Yaşam Koçu',
+      'Roni',
       importance: Importance.max,
       priority: Priority.high,
     ),
@@ -75,6 +75,39 @@ class NotificationServiceImpl implements NotificationService {
       scheduledDate: tz.TZDateTime.from(scheduledAt, tz.local),
       notificationDetails: _details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: payload,
+    );
+  }
+
+  @override
+  Future<void> scheduleDaily({
+    required int id,
+    required String title,
+    required String body,
+    required int hour,
+    required int minute,
+    String? payload,
+  }) {
+    final now = tz.TZDateTime.now(tz.local);
+    var when = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+    );
+    if (when.isBefore(now)) when = when.add(const Duration(days: 1));
+
+    return _plugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: when,
+      notificationDetails: _details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents:
+          DateTimeComponents.time, // ← her gün aynı saatte tekrar
       payload: payload,
     );
   }

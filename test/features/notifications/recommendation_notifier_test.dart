@@ -30,6 +30,15 @@ class _FakeNotifications implements NotificationService {
     String? payload,
   }) async {}
   @override
+  Future<void> scheduleDaily({
+    required int id,
+    required String title,
+    required String body,
+    required int hour,
+    required int minute,
+    String? payload,
+  }) async {}
+  @override
   Future<void> cancel(int id) async {}
   @override
   Future<void> cancelAll() async {}
