@@ -43,6 +43,8 @@ import 'package:life_coach/features/notifications/domain/repositories/notificati
     as _i372;
 import 'package:life_coach/features/notifications/domain/repositories/quiet_hours_repository.dart'
     as _i908;
+import 'package:life_coach/features/notifications/domain/services/daily_notification_scheduler.dart'
+    as _i191;
 import 'package:life_coach/features/notifications/domain/services/recommendation_notifier.dart'
     as _i172;
 import 'package:life_coach/features/notifications/domain/services/recommendation_notifier_impl.dart'
@@ -161,6 +163,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i372.NotificationPreferencesRepository>(),
       ),
     );
+    gh.lazySingleton<_i191.DailyNotificationScheduler>(
+      () => _i191.DailyNotificationScheduler(
+        gh<_i998.NotificationService>(),
+        gh<_i372.NotificationPreferencesRepository>(),
+      ),
+    );
     gh.factory<_i1012.DashboardCubit>(
       () => _i1012.DashboardCubit(gh<_i903.HealthRepository>()),
     );
@@ -176,7 +184,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i452.RecommendationsCubit>(
       () => _i452.RecommendationsCubit(
         gh<_i890.GenerateRecommendationsUseCase>(),
-        gh<_i172.RecommendationNotifier>(),
         gh<_i780.UserPreferencesRepository>(),
         gh<_i684.RecordFeedbackUseCase>(),
         gh<_i711.AnalyticsService>(),

@@ -14,6 +14,14 @@ abstract interface class NotificationService {
     required DateTime scheduledAt,
     String? payload,
   });
+  Future<void> scheduleDaily({
+    required int id,
+    required String title,
+    required String body,
+    required int hour,
+    required int minute,
+    String? payload,
+  });
   Future<void> cancel(int id);
   Future<void> cancelAll();
 }

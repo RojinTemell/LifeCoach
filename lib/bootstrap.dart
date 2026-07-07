@@ -5,6 +5,7 @@ import 'package:life_coach/app/router/app_router.dart';
 import 'package:life_coach/core/background/background_tasks.dart';
 import 'package:life_coach/core/di/injection.dart';
 import 'package:life_coach/core/services/notifications/notification_service.dart';
+import 'package:life_coach/features/notifications/domain/services/daily_notification_scheduler.dart';
 import 'package:life_coach/features/onboarding/domain/repositories/user_preferences_repository.dart';
 import 'package:workmanager/workmanager.dart';
 
@@ -41,6 +42,7 @@ Future<void> bootstrap(Widget Function() builder) async {
           hours: 1,
         ), // Android min 15 dk; iOS OS'a kalmış
       );
+      await getIt<DailyNotificationScheduler>().reschedule();
       runApp(builder());
     },
     (error, stack) {
