@@ -36,4 +36,13 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
         .map((e) => FeedbackEvent.fromJson(e as Map<String, dynamic>))
         .toList();
   }
+
+  @override
+  Future<Set<RecommendationType>> suppressedTypes() async {
+    final events = await getAll();
+    return events
+        .where((e) => e.feedback == RecommendationFeedback.notInterested)
+        .map((e) => e.type)
+        .toSet();
+  }
 }

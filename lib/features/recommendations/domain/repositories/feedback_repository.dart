@@ -9,4 +9,5 @@ abstract interface class FeedbackRepository {
     required DateTime at,
   });
   Future<List<FeedbackEvent>> getAll();
+  Future<Set<RecommendationType>> suppressedTypes();
 }
