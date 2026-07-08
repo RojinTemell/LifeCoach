@@ -13,6 +13,7 @@ abstract class UserContext with _$UserContext {
     required double distanceMeters,
     required UserGoal goal,
     UserProfile? profile,
+    double? sleepHours,
   }) = _UserContext;
   factory UserContext.fromJson(Map<String, dynamic> json) =>
       _$UserContextFromJson(json);

@@ -13,20 +13,23 @@ class UserContextBuilder {
   final HealthRepository _healthRepository;
   Future<Either<Failure, UserContext>> build({
     required UserGoal goal,
-    DateTime? date,
+    DateTime? now,
     UserProfile? profile,
   }) async {
-    final stepsResult = await _healthRepository.getTodaySteps();
-    final distanceResult = await _healthRepository.getTodayDistance();
-    // aslında if else yaoısnın kısa yolu (flatmap)
-    return stepsResult.flatMap(
-      (steps) => distanceResult.map(
-        (distance) => UserContext(
-          timestamp: date ?? DateTime.now(),
-          steps: steps,
-          distanceMeters: distance,
+    final steps = await _healthRepository.getTodaySteps();
+    final distance = await _healthRepository.getTodayDistance();
+    final sleep = await _healthRepository.getLastNightSleepHours();
+    final sleepHours = sleep.toNullable();
+
+    return steps.flatMap(
+      (s) => distance.map(
+        (d) => UserContext(
+          timestamp: now ?? DateTime.now(),
+          steps: s,
+          distanceMeters: d,
           goal: goal,
           profile: profile,
+          sleepHours: sleepHours,
         ),
       ),
     );

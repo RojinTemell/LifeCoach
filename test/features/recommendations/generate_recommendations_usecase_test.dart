@@ -39,6 +39,9 @@ class _FakeHealthRepo implements HealthRepository {
       fail ? const Left(HealthDataFailure()) : const Right(500);
   @override
   Future<Either<Failure, double>> getTodayDistance() async => const Right(0);
+  @override
+  Future<Either<Failure, double>> getLastNightSleepHours() async =>
+      const Right(7);
 }
 
 class _StubEngine implements RecommendationEngine {

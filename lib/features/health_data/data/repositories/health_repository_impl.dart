@@ -52,6 +52,15 @@ class HealthRepositoryImpl implements HealthRepository {
     }
   }
 
+  @override
+  Future<Either<Failure, double>> getLastNightSleepHours() async {
+    try {
+      return Right(await _device.getLastNightSleep());
+    } on Exception catch (e) {
+      return Left(HealthDataFailure(e.toString()));
+    }
+  }
+
   bool _isSameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 }
