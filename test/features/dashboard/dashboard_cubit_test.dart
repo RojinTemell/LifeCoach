@@ -14,6 +14,9 @@ class _FakeHealthRepository implements HealthRepository {
 
   @override
   Future<Either<Failure, double>> getTodayDistance() async => const Right(0);
+  @override
+  Future<Either<Failure, double>> getLastNightSleepHours() async =>
+      const Right(7);
 }
 
 void main() {

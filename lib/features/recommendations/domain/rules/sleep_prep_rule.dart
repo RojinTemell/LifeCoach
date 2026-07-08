@@ -25,10 +25,16 @@ class SleepPrepRule implements Rule {
   ];
   @override
   Recommendation build(UserContext context) {
-    final priority = context.goal == UserGoal.betterSleep ? 5 : 3;
+    final poorSleep = (context.sleepHours ?? 8) < 6;
+    final priority = (context.goal == UserGoal.betterSleep || poorSleep)
+        ? 5
+        : 3;
+    final message = poorSleep
+        ? 'Dün gece az uyumuşsun 😴 Bu akşam erken yatmaya ne dersin?'
+        : _messages[context.timestamp.day % _messages.length];
     return Recommendation(
       type: RecommendationType.sleepPrep,
-      message: _messages[context.timestamp.day % _messages.length],
+      message: message,
       priority: priority,
     );
   }

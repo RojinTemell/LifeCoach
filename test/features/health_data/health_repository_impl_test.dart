@@ -19,6 +19,8 @@ class _FakeDeviceDataSource implements HealthDeviceDataSource {
 
   @override
   Future<double> getTodayDistance() async => 500;
+  @override
+  Future<double> getLastNightSleep() async => 7;
 }
 
 // Sahte local datasource — bellekte tutar

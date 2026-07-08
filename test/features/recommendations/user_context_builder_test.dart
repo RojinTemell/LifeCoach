@@ -12,6 +12,9 @@ class _FakeHealthRepo implements HealthRepository {
   Future<Either<Failure, int>> getTodaySteps() async => const Right(4200);
   @override
   Future<Either<Failure, double>> getTodayDistance() async => const Right(3100);
+  @override
+  Future<Either<Failure, double>> getLastNightSleepHours() async =>
+      const Right(7);
 }
 
 class _FailingHealthRepo implements HealthRepository {
@@ -22,6 +25,9 @@ class _FailingHealthRepo implements HealthRepository {
       const Left(HealthDataFailure());
   @override
   Future<Either<Failure, double>> getTodayDistance() async => const Right(0);
+  @override
+  Future<Either<Failure, double>> getLastNightSleepHours() async =>
+      const Right(7);
 }
 
 void main() {
@@ -30,7 +36,7 @@ void main() {
 
     final result = await builder.build(
       goal: UserGoal.moreMovement,
-      date: DateTime(2026, 6, 21, 14, 30),
+      now: DateTime(2026, 6, 21, 14, 30),
     );
 
     final ctx = result.getOrElse((_) => throw StateError('beklenmedik hata'));

@@ -10,6 +10,7 @@ import 'package:life_coach/features/health_data/domain/repositories/health_repos
 import 'package:shared_preferences/shared_preferences.dart';
 
 // Platform sınırındaki servisleri fake'liyoruz (health plugin + notification
+
 class _FakeHealthRepo implements HealthRepository {
   @override
   Future<bool> requestPermission() async => true;
@@ -17,6 +18,9 @@ class _FakeHealthRepo implements HealthRepository {
   Future<Either<Failure, int>> getTodaySteps() async => const Right(300);
   @override
   Future<Either<Failure, double>> getTodayDistance() async => const Right(200);
+  @override
+  Future<Either<Failure, double>> getLastNightSleepHours() async =>
+      const Right(7);
 }
 
 class _FakeNotifications implements NotificationService {

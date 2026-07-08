@@ -14,6 +14,7 @@ _UserContext _$UserContextFromJson(Map<String, dynamic> json) => _UserContext(
   profile: json['profile'] == null
       ? null
       : UserProfile.fromJson(json['profile'] as Map<String, dynamic>),
+  sleepHours: (json['sleepHours'] as num?)?.toDouble(),
 );
 
 Map<String, dynamic> _$UserContextToJson(_UserContext instance) =>
@@ -23,6 +24,7 @@ Map<String, dynamic> _$UserContextToJson(_UserContext instance) =>
       'distanceMeters': instance.distanceMeters,
       'goal': _$UserGoalEnumMap[instance.goal]!,
       'profile': instance.profile,
+      'sleepHours': instance.sleepHours,
     };
 
 const _$UserGoalEnumMap = {
