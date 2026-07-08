@@ -30,6 +30,8 @@ class _FakeFeedbackRepo implements FeedbackRepository {
   }) async => recordCount++;
   @override
   Future<List<FeedbackEvent>> getAll() async => [];
+  @override
+  Future<Set<RecommendationType>> suppressedTypes() async => {};
 }
 
 class _FakePrefs implements UserPreferencesRepository {
@@ -69,6 +71,7 @@ GenerateRecommendationsUseCase _useCase({
 }) => GenerateRecommendationsUseCase(
   UserContextBuilder(_FakeHealthRepo(fail: fail)),
   _StubEngine(recs),
+  _FakeFeedbackRepo(),
 );
 
 class _FakeAnalytics implements AnalyticsService {

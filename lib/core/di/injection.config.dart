@@ -179,6 +179,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i890.GenerateRecommendationsUseCase(
         gh<_i933.UserContextBuilder>(),
         gh<_i106.RecommendationEngine>(),
+        gh<_i313.FeedbackRepository>(),
       ),
     );
     gh.factory<_i452.RecommendationsCubit>(
