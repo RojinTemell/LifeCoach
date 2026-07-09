@@ -158,6 +158,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i653.HealthLocalDataSource>(),
       ),
     );
+    gh.factory<_i1012.DashboardCubit>(
+      () => _i1012.DashboardCubit(
+        gh<_i903.HealthRepository>(),
+        gh<_i313.FeedbackRepository>(),
+      ),
+    );
     gh.factory<_i811.NotificationSettingsCubit>(
       () => _i811.NotificationSettingsCubit(
         gh<_i372.NotificationPreferencesRepository>(),
@@ -168,9 +174,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i998.NotificationService>(),
         gh<_i372.NotificationPreferencesRepository>(),
       ),
-    );
-    gh.factory<_i1012.DashboardCubit>(
-      () => _i1012.DashboardCubit(gh<_i903.HealthRepository>()),
     );
     gh.factory<_i933.UserContextBuilder>(
       () => _i933.UserContextBuilder(gh<_i903.HealthRepository>()),

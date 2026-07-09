@@ -6,25 +6,39 @@ class DashboardState extends Equatable {
   const DashboardState({
     this.status = DashboardStatus.initial,
     this.steps = 0,
-    this.errorMessage,
+    this.distanceMeters = 0,
+    this.sleepHours,
+    this.completedCount = 0,
   });
 
   final DashboardStatus status;
   final int steps;
-  final String? errorMessage;
+  final double distanceMeters;
+  final double? sleepHours;
+  final int completedCount;
 
   DashboardState copyWith({
     DashboardStatus? status,
     int? steps,
-    String? errorMessage,
+    double? distanceMeters,
+    double? sleepHours,
+    int? completedCount,
   }) {
     return DashboardState(
       status: status ?? this.status,
       steps: steps ?? this.steps,
-      errorMessage: errorMessage ?? this.errorMessage,
+      distanceMeters: distanceMeters ?? this.distanceMeters,
+      sleepHours: sleepHours ?? this.sleepHours,
+      completedCount: completedCount ?? this.completedCount,
     );
   }
 
   @override
-  List<Object?> get props => [status, steps, errorMessage];
+  List<Object?> get props => [
+    status,
+    steps,
+    distanceMeters,
+    sleepHours,
+    completedCount,
+  ];
 }
