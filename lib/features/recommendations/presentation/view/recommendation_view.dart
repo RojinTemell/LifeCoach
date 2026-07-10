@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:life_coach/app/theme/app_spacing.dart';
 import 'package:life_coach/core/di/injection.dart';
 import 'package:life_coach/features/recommendations/presentation/cubit/recommendations_cubit.dart';
 import 'package:life_coach/features/recommendations/presentation/cubit/recommendations_state.dart';
@@ -57,12 +58,25 @@ class _EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Text(
-          'Şu an için bir önerimiz yok. Harika gidiyorsun! 🎉',
-          textAlign: TextAlign.center,
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.check_circle_outline,
+              size: 64,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              'Şu an için bir önerimiz yok',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            const Text('Harika gidiyorsun! 🎉', textAlign: TextAlign.center),
+          ],
         ),
       ),
     );
