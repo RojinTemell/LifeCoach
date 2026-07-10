@@ -28,6 +28,7 @@ final class _SummaryContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<DashboardCubit, DashboardState>(
       builder: (context, state) {
+        final km = (state.distanceMeters / 1000).toStringAsFixed(1);
         if (state.status != DashboardStatus.success) {
           return const SizedBox(
             height: 120,
@@ -51,8 +52,7 @@ final class _SummaryContent extends StatelessWidget {
                     label: 'Mesafe',
                     value:
                         //ignore this time lines
-                        // ignore: lines_longer_than_80_chars
-                        '${(state.distanceMeters / 1000).toStringAsFixed(1)} km',
+                        '$km km',
                   ),
                   _StatTile(
                     icon: Icons.bedtime,

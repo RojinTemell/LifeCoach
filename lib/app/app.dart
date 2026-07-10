@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:life_coach/app/router/app_router.dart';
+import 'package:life_coach/app/theme/app_theme.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -7,11 +8,9 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Life Coach',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
-      ),
+      title: 'Roni',
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
       routerConfig: appRouter,
     );
   }
